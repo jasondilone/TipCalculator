@@ -49,7 +49,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-fun calculateTip(amount: Double, percent: Int): String {
+fun calculateTip(amount: Double, percent: Int = 20): String {
     val tip = (percent/100.0) * amount
     return NumberFormat.getCurrencyInstance().format(tip)
 }
@@ -82,11 +82,6 @@ fun TipCalcLayout() {
         )
 
         // Tip Percent----
-        Text(
-            text = stringResource(R.string.tip_percent),
-            modifier = Modifier.padding(bottom = 16.dp)
-                .align(alignment = Alignment.Start)
-        )
         EditNumberField(
             label = R.string.tip_percent.toString(),
             value = percentInput,
